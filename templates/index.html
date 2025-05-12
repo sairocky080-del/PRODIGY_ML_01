@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Price Prediction</title>
+</head>
+<body>
+    <h1>House Price Prediction</h1>
+    
+    <form method="POST" action="/predict">
+        <label for="square_footage">Square Footage:</label><br>
+        <input type="number" id="square_footage" name="square_footage" required><br><br>
+        
+        <label for="num_bedrooms">Number of Bedrooms:</label><br>
+        <input type="number" id="num_bedrooms" name="num_bedrooms" required><br><br>
+        
+        <label for="num_bathrooms">Number of Bathrooms:</label><br>
+        <input type="number" id="num_bathrooms" name="num_bathrooms" required><br><br>
+        
+        <label for="year_built">Year Built:</label><br>
+        <input type="number" id="year_built" name="year_built" required><br><br>
+        
+        <label for="lot_size">Lot Size (in square feet):</label><br>
+        <input type="number" id="lot_size" name="lot_size" step="any" required><br><br>
+        
+        <label for="garage_size">Garage Size (in square feet):</label><br>
+        <input type="number" id="garage_size" name="garage_size" required><br><br>
+        
+        <label for="neighborhood_quality">Neighborhood Quality (1-10):</label><br>
+        <input type="number" id="neighborhood_quality" name="neighborhood_quality" min="1" max="10" required><br><br>
+        
+        <button type="submit">Predict</button>
+    </form>
+    
+    {% if prediction_text %}
+        <h3>{{ prediction_text }}</h3>
+    {% endif %}
+    
+</body>
+</html>
